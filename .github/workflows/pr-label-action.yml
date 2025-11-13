@@ -1,0 +1,32 @@
+name: PR Label Action
+
+on:
+  pull_request:
+    types: [labeled]
+
+jobs:
+  label-applied:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Print label information
+        run: |
+          echo "Label '${{ github.event.label.name }}' was applied to PR #${{ github.event.pull_request.number }}"
+          echo "PR Title: ${{ github.event.pull_request.title }}"
+          echo "Applied by: ${{ github.event.sender.login }}"
+      
+      - name: Check specific label
+        if: github.event.label.name == 'bug'
+        run: |
+          echo "Bug label detected! Running specific workflow..."
+          # Add your custom logic here
+      
+      - name: Check another label
+        if: github.event.label.name == 'enhancement'
+        run: |
+          echo "Enhancement label detected! Running different workflow..."
+          # Add your custom logic here
+
